@@ -1,17 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { ChuangkouSudokuProps } from "@/lib/gong/types";
-import { applyValidateColors, validateChuangkouSudoku } from "@/lib/gong/validators";
+import type { ChuangkouSudokuProps } from "@/components/gong/utils/types";
+import { applyValidateColors, validateChuangkouSudoku } from "@/components/gong/utils/validators";
 import {
   coordsToGrid,
   isInWindowRegions,
   isSudokuBoxBorderBottom,
   isSudokuBoxBorderRight,
   parseChuangkouWindows,
+  resolveChuangkouWindow,
   resolveGridSize,
   sudokuBoxSize,
-} from "@/lib/gong/utils";
+} from "@/components/gong/utils/utils";
 import { ActionButton, ResultMessage } from "./shared";
 
 function emptyValues(rowCount: number, colCount: number, givenGrid: number[][]): string[][] {
@@ -29,7 +30,11 @@ export function ChuangkouSudokuGrid({
   const { rowCount, colCount } = useMemo(() => resolveGridSize(rows), [rows]);
   const boxSize = sudokuBoxSize(rowCount === colCount ? rowCount : 0);
   const digitPattern = useMemo(() => new RegExp(`[^1-${rowCount}]`, "g"), [rowCount]);
-  const windowRegions = useMemo(() => parseChuangkouWindows(window), [window]);
+  const resolvedWindow = useMemo(
+    () => resolveChuangkouWindow(rowCount, colCount, window),
+    [rowCount, colCount, window],
+  );
+  const windowRegions = useMemo(() => parseChuangkouWindows(resolvedWindow), [resolvedWindow]);
   const givenGrid = useMemo(() => coordsToGrid(rowCount, colCount, cells), [rowCount, colCount, cells]);
 
   const [values, setValues] = useState<string[][]>(() => emptyValues(rowCount, colCount, givenGrid));

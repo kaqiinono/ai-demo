@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DEMO_ITEMS } from "@/lib/gong/demo-nav";
+import { DEMO_ITEMS } from "@/components/gong/utils/demo-nav";
 
 export function DemoNav() {
   const pathname = usePathname();

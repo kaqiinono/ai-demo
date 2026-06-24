@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { BRIDGE_CELL, BRIDGE_PAD, GONG_COLORS, ISLAND_RADIUS } from "@/lib/gong/constants";
-import type { BridgeIsland, ShuqiaoProps } from "@/lib/gong/types";
-import { bridgeKey, islandCoordKey } from "@/lib/gong/utils";
-import { validateShuqiao } from "@/lib/gong/validators";
+import { BRIDGE_CELL, BRIDGE_PAD, GONG_COLORS, ISLAND_RADIUS } from "@/components/gong/utils/constants";
+import type { BridgeIsland, ShuqiaoProps } from "@/components/gong/utils/types";
+import { bridgeKey, islandCoordKey, resolveGridSize } from "@/components/gong/utils/utils";
+import { validateShuqiao } from "@/components/gong/utils/validators";
 import { ActionButton, ResultMessage } from "./shared";
 
 function canConnect(islands: BridgeIsland[], ia: BridgeIsland, ib: BridgeIsland): boolean {
@@ -75,7 +75,8 @@ function getUsedBridges(island: BridgeIsland, current: Record<string, number>): 
     .reduce((s, [, v]) => s + v, 0);
 }
 
-export function ShuqiaoGrid({ rows, cols, cells, onCheck }: ShuqiaoProps) {
+export function ShuqiaoGrid({ rows, cells, onCheck }: ShuqiaoProps) {
+  const { rowCount, colCount } = useMemo(() => resolveGridSize(rows), [rows]);
   const islands = useMemo(
     () =>
       cells.map(([row, col, bridges]) => ({
@@ -98,8 +99,8 @@ export function ShuqiaoGrid({ rows, cols, cells, onCheck }: ShuqiaoProps) {
   const [message, setMessage] = useState("");
   const [msgType, setMsgType] = useState<"ok" | "err" | "">("");
 
-  const W = cols * BRIDGE_CELL + BRIDGE_PAD * 2;
-  const H = rows * BRIDGE_CELL + BRIDGE_PAD * 2;
+  const W = colCount * BRIDGE_CELL + BRIDGE_PAD * 2;
+  const H = rowCount * BRIDGE_CELL + BRIDGE_PAD * 2;
 
   const toX = (c: number) => BRIDGE_PAD + (c - 1) * BRIDGE_CELL;
   const toY = (r: number) => BRIDGE_PAD + (r - 1) * BRIDGE_CELL;

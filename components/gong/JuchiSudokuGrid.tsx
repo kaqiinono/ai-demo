@@ -5,10 +5,10 @@ import {
   buildJuchiLineSets,
   buildJuchiRegionsFromLines,
   getJuchiCellBorderStyle,
-} from "@/lib/gong/juchi";
-import type { JuchiSudokuProps } from "@/lib/gong/types";
-import { applyValidateColors, validateJuchiSudoku } from "@/lib/gong/validators";
-import { coordsToGrid, resolveGridSize } from "@/lib/gong/utils";
+} from "@/components/gong/utils/juchi";
+import type { JuchiSudokuProps } from "@/components/gong/utils/types";
+import { applyValidateColors, validateJuchiSudoku } from "@/components/gong/utils/validators";
+import { coordsToGrid, resolveGridSize } from "@/components/gong/utils/utils";
 import { ActionButton, ResultMessage } from "./shared";
 
 function emptyValues(rowCount: number, colCount: number, givenGrid: number[][]): string[][] {
@@ -27,7 +27,10 @@ export function JuchiSudokuGrid({
   const { rowCount, colCount } = useMemo(() => resolveGridSize(rows), [rows]);
   const digitPattern = useMemo(() => new RegExp(`[^1-${rowCount}]`, "g"), [rowCount]);
   const givenGrid = useMemo(() => coordsToGrid(rowCount, colCount, cells), [rowCount, colCount, cells]);
-  const { hSet, vSet } = useMemo(() => buildJuchiLineSets(hLine, vLine), [hLine, vLine]);
+  const { hSet, vSet } = useMemo(
+    () => buildJuchiLineSets(hLine, vLine, rowCount, colCount),
+    [hLine, vLine, rowCount, colCount],
+  );
   const regions = useMemo(
     () => buildJuchiRegionsFromLines(rowCount, colCount, hLine, vLine),
     [rowCount, colCount, hLine, vLine],

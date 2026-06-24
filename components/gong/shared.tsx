@@ -1,6 +1,7 @@
 "use client";
 
-import { GONG_COLORS } from "@/lib/gong/constants";
+import { GONG_COLORS } from "@/components/gong/utils/constants";
+import React from "react";
 
 interface ColorPaletteProps {
   items: { key: string | number; label: string | number; colorIndex: number }[];
@@ -53,23 +54,23 @@ export function ActionButton({
   children,
   onClick,
   variant = "default",
+  disabled = false,
 }: {
   children: React.ReactNode;
   onClick?: () => void;
   variant?: "default" | "primary" | "danger";
+  disabled?: boolean;
 }) {
-  const cls =
+  const base = "rounded-[10px] border px-4 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  const variantCls =
     variant === "primary"
-      ? "bg-[var(--gong-accent)] text-white border-[var(--gong-accent)] hover:opacity-90"
+      ? "border-[var(--gong-accent)] bg-[var(--gong-accent)] text-white hover:opacity-90"
       : variant === "danger"
-        ? "text-[var(--gong-coral)]"
-        : "hover:bg-[var(--gong-bg3)]";
+        ? "border-[var(--gong-border2)] bg-[var(--gong-bg)] text-[var(--gong-coral)] hover:bg-[var(--gong-bg3)]"
+        : "border-[var(--gong-border2)] bg-[var(--gong-bg)] text-[var(--gong-text)] hover:bg-[var(--gong-bg3)]";
+
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-[10px] border border-[var(--gong-border2)] bg-[var(--gong-bg)] px-4 py-1.5 text-sm ${cls}`}
-    >
+    <button type="button" onClick={onClick} disabled={disabled} className={`${base} ${variantCls}`}>
       {children}
     </button>
   );

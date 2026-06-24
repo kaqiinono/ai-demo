@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { DuijiaoxianSudokuProps } from "@/lib/gong/types";
-import { applyValidateColors, validateDuijiaoxianSudoku } from "@/lib/gong/validators";
+import type { DuijiaoxianSudokuProps } from "@/components/gong/utils/types";
+import { applyValidateColors, validateDuijiaoxianSudoku } from "@/components/gong/utils/validators";
 import {
   coordsToGrid,
   isOnSudokuDiagonal,
@@ -10,7 +10,7 @@ import {
   isRectBoxBorderRight,
   resolveGridSize,
   resolveSudokuBoxDimensions,
-} from "@/lib/gong/utils";
+} from "@/components/gong/utils/utils";
 import { ActionButton, ResultMessage } from "./shared";
 
 function emptyValues(rowCount: number, colCount: number, givenGrid: number[][]): string[][] {

@@ -10,10 +10,6 @@ export function coordsToGrid(rows: number, cols: number, cells: CellCoord[]): nu
   return grid;
 }
 
-export function givenToGrid(size: number, given: CellCoord[]): number[][] {
-  return coordsToGrid(size, size, given);
-}
-
 export function bridgeKey(a: { row: number; col: number }, b: { row: number; col: number }): string {
   const ka = `${a.row},${a.col}`;
   const kb = `${b.row},${b.col}`;
@@ -43,6 +39,10 @@ export function resolveGridSize(rows: BudengGridSize): { rowCount: number; colCo
   return { rowCount, colCount };
 }
 
+export function toGridSize(rowCount: number, colCount: number): BudengGridSize {
+  return colCount === rowCount ? [rowCount] : [rowCount, colCount];
+}
+
 export interface WindowRegion {
   r1: number;
   r2: number;
@@ -60,6 +60,49 @@ export function parseChuangkouWindows(window: ChuangkouWindowConfig): WindowRegi
     c1: startCol - 1,
     c2: startCol - 1 + winCols - 1,
   }));
+}
+
+/** window 未传或 positions 为空 */
+export function isChuangkouWindowEmpty(window?: ChuangkouWindowConfig | null): boolean {
+  if (!window) return true;
+  return window[0].length === 0;
+}
+
+/**
+ * 默认四窗口布局：窗口尺寸 = 宫格边长，窗口之间间隔 1 格，四边留白对称。
+ * 9×9 时为 [[2,2],[2,6],[6,2],[6,6]] + [3,3]。
+ */
+export function resolveDefaultChuangkouWindow(
+  rowCount: number,
+  colCount: number,
+): ChuangkouWindowConfig | null {
+  if (rowCount !== colCount) return null;
+  const boxSize = sudokuBoxSize(rowCount);
+  if (boxSize <= 0) return null;
+
+  const winSize = boxSize;
+  const gap = 1;
+  const outerMargin = (rowCount - (2 * winSize + gap)) / 2;
+  if (!Number.isInteger(outerMargin) || outerMargin < 0) return null;
+
+  const start = outerMargin + 1;
+  const stride = winSize + gap;
+  const positions: [number, number][] = [];
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 2; j++) {
+      positions.push([start + i * stride, start + j * stride]);
+    }
+  }
+  return [positions, [winSize, winSize]] as ChuangkouWindowConfig;
+}
+
+export function resolveChuangkouWindow(
+  rowCount: number,
+  colCount: number,
+  window?: ChuangkouWindowConfig | null,
+): ChuangkouWindowConfig {
+  if (!isChuangkouWindowEmpty(window)) return window!;
+  return resolveDefaultChuangkouWindow(rowCount, colCount) ?? [[], [1]];
 }
 
 export function isInWindowRegions(r: number, c: number, regions: WindowRegion[]): boolean {
@@ -87,4 +130,38 @@ export function resolveSudokuBoxDimensions(
 
 export function isOnSudokuDiagonal(r: number, c: number, size: number): boolean {
   return r === c || r + c === size - 1;
+}
+
+/** 国际象棋马步偏移 */
+export const KNIGHT_DELTAS = [
+  [2, 1],
+  [2, -1],
+  [-2, 1],
+  [-2, -1],
+  [1, 2],
+  [1, -2],
+  [-1, 2],
+  [-1, -2],
+] as const;
+
+/** 棋盘内从 (r,c) 出发马步可达的格子（0-indexed） */
+export function getKnightCells(
+  r: number,
+  c: number,
+  rowCount: number,
+  colCount: number,
+): { r: number; c: number }[] {
+  const cells: { r: number; c: number }[] = [];
+  for (const [dr, dc] of KNIGHT_DELTAS) {
+    const nr = r + dr;
+    const nc = c + dc;
+    if (nr >= 0 && nr < rowCount && nc >= 0 && nc < colCount) {
+      cells.push({ r: nr, c: nc });
+    }
+  }
+  return cells;
+}
+
+export function cellCoordKey(r: number, c: number): string {
+  return `${r}-${c}`;
 }

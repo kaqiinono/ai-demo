@@ -7,3 +7,5 @@ export { DuijiaoxianSudokuGrid } from "./DuijiaoxianSudokuGrid";
 export { ChangguiSudokuGrid } from "./ChangguiSudokuGrid";
 export { WumaSudokuGrid } from "./WumaSudokuGrid";
 export { ChuangkouSudokuGrid } from "./ChuangkouSudokuGrid";
+export { DemoExample } from "../demo/DemoExample";
+export { VariantPuzzleCard } from "../demo/VariantPuzzleCard";

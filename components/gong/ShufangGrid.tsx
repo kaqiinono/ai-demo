@@ -1,25 +1,26 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { GONG_COLORS } from "@/lib/gong/constants";
-import type { ShufangProps } from "@/lib/gong/types";
-import { validateShufang } from "@/lib/gong/validators";
-import { coordsToGrid } from "@/lib/gong/utils";
+import { GONG_COLORS } from "@/components/gong/utils/constants";
+import type { ShufangProps } from "@/components/gong/utils/types";
+import { validateShufang } from "@/components/gong/utils/validators";
+import { coordsToGrid, resolveGridSize } from "@/components/gong/utils/utils";
 import { ActionButton, ColorPalette, ResultMessage } from "./shared";
 
 function regionId(r: number, c: number): string {
   return `${r},${c}`;
 }
 
-export function ShufangGrid({ rows, cols, cells, onCheck }: ShufangProps) {
-  const grid = useMemo(() => coordsToGrid(rows, cols, cells), [rows, cols, cells]);
+export function ShufangGrid({ rows, cells, onCheck }: ShufangProps) {
+  const { rowCount, colCount } = useMemo(() => resolveGridSize(rows), [rows]);
+  const grid = useMemo(() => coordsToGrid(rowCount, colCount, cells), [rowCount, colCount, cells]);
 
   const { regionColor, paletteItems } = useMemo(() => {
     const clues: { key: string; label: number; colorIndex: number }[] = [];
     const colorMap: Record<string, number> = {};
     let idx = 0;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rowCount; r++) {
+      for (let c = 0; c < colCount; c++) {
         if (grid[r][c] > 0) {
           const key = regionId(r, c);
           colorMap[key] = idx % GONG_COLORS.length;
@@ -29,10 +30,10 @@ export function ShufangGrid({ rows, cols, cells, onCheck }: ShufangProps) {
       }
     }
     return { regionColor: colorMap, paletteItems: clues };
-  }, [grid, rows, cols]);
+  }, [grid, rowCount, colCount]);
 
   const [painted, setPainted] = useState<(string | null)[][]>(() =>
-    Array.from({ length: rows }, () => Array<string | null>(cols).fill(null)),
+    Array.from({ length: rowCount }, () => Array<string | null>(colCount).fill(null)),
   );
   const [selected, setSelected] = useState<string | null>(null);
   const [message, setMessage] = useState("");
@@ -40,15 +41,15 @@ export function ShufangGrid({ rows, cols, cells, onCheck }: ShufangProps) {
 
   const buildRegions = useCallback(
     (state: (string | null)[][]) => {
-      const regions: (string | null)[][] = Array.from({ length: rows }, () => Array(cols).fill(null));
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
+      const regions: (string | null)[][] = Array.from({ length: rowCount }, () => Array(colCount).fill(null));
+      for (let r = 0; r < rowCount; r++) {
+        for (let c = 0; c < colCount; c++) {
           regions[r][c] = grid[r][c] > 0 ? regionId(r, c) : state[r][c];
         }
       }
       return regions;
     },
-    [grid, rows, cols],
+    [grid, rowCount, colCount],
   );
 
   const selectColor = (key: string) => {
@@ -75,14 +76,14 @@ export function ShufangGrid({ rows, cols, cells, onCheck }: ShufangProps) {
   };
 
   const check = useCallback(() => {
-    const result = validateShufang(grid, buildRegions(painted), rows, cols);
+    const result = validateShufang(grid, buildRegions(painted), rowCount, colCount);
     setMessage(result.message);
     setMsgType(result.ok ? "ok" : "err");
     onCheck?.(result.ok);
-  }, [buildRegions, grid, painted, rows, cols, onCheck]);
+  }, [buildRegions, grid, painted, rowCount, colCount, onCheck]);
 
   const reset = () => {
-    setPainted(Array.from({ length: rows }, () => Array<string | null>(cols).fill(null)));
+    setPainted(Array.from({ length: rowCount }, () => Array<string | null>(colCount).fill(null)));
     setSelected(null);
     setMessage("");
     setMsgType("");
@@ -103,9 +104,9 @@ export function ShufangGrid({ rows, cols, cells, onCheck }: ShufangProps) {
       <div className="flex justify-center">
         <table className="gong-table">
           <tbody>
-            {Array.from({ length: rows }, (_, r) => (
+            {Array.from({ length: rowCount }, (_, r) => (
               <tr key={r}>
-                {Array.from({ length: cols }, (_, c) => {
+                {Array.from({ length: colCount }, (_, c) => {
                   const v = grid[r][c];
                   return (
                     <td

@@ -1,19 +1,20 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { GONG_COLORS } from "@/lib/gong/constants";
-import type { ShulianProps } from "@/lib/gong/types";
-import { validateShulian } from "@/lib/gong/validators";
-import { coordsToGrid } from "@/lib/gong/utils";
+import { GONG_COLORS } from "@/components/gong/utils/constants";
+import type { ShulianProps } from "@/components/gong/utils/types";
+import { validateShulian } from "@/components/gong/utils/validators";
+import { coordsToGrid, resolveGridSize } from "@/components/gong/utils/utils";
 import { ActionButton, ColorPalette, ResultMessage } from "./shared";
 
-export function ShulianGrid({ rows, cols, cells, onComplete }: ShulianProps) {
-  const grid = useMemo(() => coordsToGrid(rows, cols, cells), [rows, cols, cells]);
+export function ShulianGrid({ rows, cells, onComplete }: ShulianProps) {
+  const { rowCount, colCount } = useMemo(() => resolveGridSize(rows), [rows]);
+  const grid = useMemo(() => coordsToGrid(rowCount, colCount, cells), [rowCount, colCount, cells]);
 
   const { numbers, numColor } = useMemo(() => {
     const nums: Record<number, { r: number; c: number }[]> = {};
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rowCount; r++) {
+      for (let c = 0; c < colCount; c++) {
         const v = grid[r][c];
         if (v > 0) {
           if (!nums[v]) nums[v] = [];
@@ -29,10 +30,10 @@ export function ShulianGrid({ rows, cols, cells, onComplete }: ShulianProps) {
       colorMap[n] = i % GONG_COLORS.length;
     });
     return { numbers: nums, numColor: colorMap };
-  }, [grid, rows, cols]);
+  }, [grid, rowCount, colCount]);
 
   const [painted, setPainted] = useState<number[][]>(() =>
-    Array.from({ length: rows }, () => Array(cols).fill(0)),
+    Array.from({ length: rowCount }, () => Array(colCount).fill(0)),
   );
   const [selected, setSelected] = useState<number | null>(null);
   const [message, setMessage] = useState("");
@@ -58,9 +59,9 @@ export function ShulianGrid({ rows, cols, cells, onComplete }: ShulianProps) {
 
   const checkAll = useCallback(
     (nextPainted: number[][]) => {
-      applyResult(validateShulian(grid, nextPainted, rows, cols));
+      applyResult(validateShulian(grid, nextPainted, rowCount, colCount));
     },
-    [applyResult, grid, rows, cols],
+    [applyResult, grid, rowCount, colCount],
   );
 
   const selectColor = (n: number) => {
@@ -84,13 +85,13 @@ export function ShulianGrid({ rows, cols, cells, onComplete }: ShulianProps) {
       const next = prev.map((row) => [...row]);
       next[r][c] = next[r][c] === selected ? 0 : selected;
       const allFilled = next.every((row, ri) => row.every((pv, ci) => grid[ri][ci] > 0 || pv > 0));
-      if (allFilled) applyResult(validateShulian(grid, next, rows, cols));
+      if (allFilled) applyResult(validateShulian(grid, next, rowCount, colCount));
       return next;
     });
   };
 
   const reset = () => {
-    setPainted(Array.from({ length: rows }, () => Array(cols).fill(0)));
+    setPainted(Array.from({ length: rowCount }, () => Array(colCount).fill(0)));
     setSelected(null);
     setMessage("");
     setMsgType("");
@@ -109,9 +110,9 @@ export function ShulianGrid({ rows, cols, cells, onComplete }: ShulianProps) {
       <div className="flex justify-center">
         <table className="gong-table">
           <tbody>
-            {Array.from({ length: rows }, (_, r) => (
+            {Array.from({ length: rowCount }, (_, r) => (
               <tr key={r}>
-                {Array.from({ length: cols }, (_, c) => {
+                {Array.from({ length: colCount }, (_, c) => {
                   const v = grid[r][c];
                   const col = cellColor(r, c);
                   return (

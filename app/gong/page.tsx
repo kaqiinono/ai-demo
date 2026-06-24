@@ -8,9 +8,11 @@ import {
   ShufangGrid,
   ShulianGrid,
   ShuqiaoGrid,
+  VariantPuzzleCard,
   WumaSudokuGrid,
 } from "@/components/gong";
-import { PuzzleCard, RuleBox } from "@/components/gong/GongLayout";
+import { RuleBox } from "@/components/demo/GongLayout";
+import { consolidation } from "@/components/gong/utils/consolidation";
 import {
   budengExamples,
   chuangkouExample,
@@ -18,8 +20,8 @@ import {
   shulianExamples,
   shuqiaoExamples,
   wumaExample,
-} from "@/lib/gong/puzzles";
-import "@/components/gong/gong.css";
+} from "@/components/gong/utils/puzzles";
+import "@/components/demo/gong.css";
 
 const TABS = [
   { id: "shulian", label: "数连" },
@@ -86,12 +88,27 @@ function ShulianPanel() {
         点击数字格选择颜色 → 再点击空格涂色延伸路径 → 到达匹配数字时自动完成该路径
       </p>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
-        <PuzzleCard title="例题 1 · 5×5">
-          <ShulianGrid {...shulianExamples.example1} />
-        </PuzzleCard>
-        <PuzzleCard title="练一练 · 5×5">
-          <ShulianGrid {...shulianExamples.example2} />
-        </PuzzleCard>
+        <VariantPuzzleCard
+          title="例题 1 · 5×5"
+          kind="shulian"
+          initialProps={shulianExamples.example1}
+          Component={ShulianGrid}
+        />
+        <VariantPuzzleCard
+          title="练一练 · 5×5"
+          kind="shulian"
+          initialProps={shulianExamples.example2}
+          Component={ShulianGrid}
+        />
+      </div>
+      <h3 className="mb-4 mt-8 text-base font-medium">课后巩固</h3>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+        <VariantPuzzleCard
+          title="巩固 · 数连 5×5"
+          kind="shulian"
+          initialProps={consolidation.shulian}
+          Component={ShulianGrid}
+        />
       </div>
     </>
   );
@@ -106,22 +123,22 @@ function ShufangPanel() {
       </RuleBox>
       <h2 className="mb-4 text-base font-medium">数方练习</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
-        <PuzzleCard title="练一练 · 5×5">
-          <ShufangGrid {...shufangExamples.example1} />
-        </PuzzleCard>
-        <PuzzleCard title="解题提示" highlight>
-          <ul className="list-inside list-disc space-y-1 text-[13.5px] leading-relaxed text-[var(--gong-text2)]">
-            <li>
-              从<strong>角落</strong>或<strong>边缘</strong>的数字开始
-            </li>
-            <li>
-              每个数字只属于<strong>一个</strong>方片
-            </li>
-            <li>方片只能是长方形或正方形</li>
-            <li>面积 = 长 × 宽（格数之积）</li>
-            <li>所有方片必须覆盖整个棋盘</li>
-          </ul>
-        </PuzzleCard>
+        <VariantPuzzleCard
+          title="练一练 · 5×5"
+          kind="shufang"
+          initialProps={shufangExamples.example1}
+          Component={ShufangGrid}
+        />
+        <PuzzleCardHint />
+      </div>
+      <h3 className="mb-4 mt-8 text-base font-medium">课后巩固</h3>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+        <VariantPuzzleCard
+          title="巩固 · 数方 5×5"
+          kind="shufang"
+          initialProps={consolidation.shufang}
+          Component={ShufangGrid}
+        />
       </div>
     </>
   );
@@ -139,12 +156,27 @@ function ShuqiaoPanel() {
         点击两个相邻岛之间的空白区域来搭桥，再次点击增加第二座桥，超出限制将清除所有连线。
       </p>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6">
-        <PuzzleCard title="例题 2 · 数桥">
-          <ShuqiaoGrid {...shuqiaoExamples.example1} />
-        </PuzzleCard>
-        <PuzzleCard title="练一练 · 数桥">
-          <ShuqiaoGrid {...shuqiaoExamples.example2} />
-        </PuzzleCard>
+        <VariantPuzzleCard
+          title="例题 2 · 数桥"
+          kind="shuqiao"
+          initialProps={shuqiaoExamples.example1}
+          Component={ShuqiaoGrid}
+        />
+        <VariantPuzzleCard
+          title="练一练 · 数桥"
+          kind="shuqiao"
+          initialProps={shuqiaoExamples.example2}
+          Component={ShuqiaoGrid}
+        />
+      </div>
+      <h3 className="mb-4 mt-8 text-base font-medium">课后巩固</h3>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6">
+        <VariantPuzzleCard
+          title="巩固 · 数桥 5×5"
+          kind="shuqiao"
+          initialProps={consolidation.shuqiao}
+          Component={ShuqiaoGrid}
+        />
       </div>
     </>
   );
@@ -159,12 +191,27 @@ function BudengPanel() {
       </RuleBox>
       <h2 className="mb-4 text-base font-medium">不等号数独练习</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
-        <PuzzleCard title="练习题 1">
-          <BudengSudokuGrid {...budengExamples.example1} />
-        </PuzzleCard>
-        <PuzzleCard title="练习题 2">
-          <BudengSudokuGrid {...budengExamples.example2} />
-        </PuzzleCard>
+        <VariantPuzzleCard
+          title="练习题 1"
+          kind="budeng"
+          initialProps={budengExamples.example1}
+          Component={BudengSudokuGrid}
+        />
+        <VariantPuzzleCard
+          title="练习题 2"
+          kind="budeng"
+          initialProps={budengExamples.example2}
+          Component={BudengSudokuGrid}
+        />
+      </div>
+      <h3 className="mb-4 mt-8 text-base font-medium">课后巩固</h3>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+        <VariantPuzzleCard
+          title="巩固 · 不等号 4×4"
+          kind="budeng"
+          initialProps={consolidation.budeng}
+          Component={BudengSudokuGrid}
+        />
       </div>
     </>
   );
@@ -179,13 +226,22 @@ function WumaPanel() {
       </RuleBox>
       <h2 className="mb-4 text-base font-medium">无马数独练习</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
-        <PuzzleCard title="练一练 · 6×6">
-          <WumaSudokuGrid given={wumaExample.given} answer={wumaExample.answer} />
-        </PuzzleCard>
-        <PuzzleCard title="马步示意" highlight>
-          <p className="mb-3 text-[13px] text-[var(--gong-text2)]">★与中心●形成马步，数字不能相同：</p>
-          <KnightDiagram />
-        </PuzzleCard>
+        <VariantPuzzleCard
+          title="练一练 · 6×6"
+          kind="wuma"
+          initialProps={wumaExample}
+          Component={WumaSudokuGrid}
+        />
+        <KnightHintCard />
+      </div>
+      <h3 className="mb-4 mt-8 text-base font-medium">课后巩固</h3>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+        <VariantPuzzleCard
+          title="巩固 · 无马 6×6"
+          kind="wuma"
+          initialProps={consolidation.wuma}
+          Component={WumaSudokuGrid}
+        />
       </div>
     </>
   );
@@ -200,34 +256,78 @@ function ChuangkouPanel() {
       </RuleBox>
       <h2 className="mb-4 text-base font-medium">窗口数独练习</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6">
-        <PuzzleCard title="练一练 · 9×9">
-          <ChuangkouSudokuGrid
-            rows={chuangkouExample.rows}
-            cells={chuangkouExample.cells}
-            window={chuangkouExample.window}
-          />
-        </PuzzleCard>
-        <PuzzleCard title="窗口区域" highlight>
-          <div className="mt-2 grid grid-cols-2 gap-1.5">
-            {[
-              ["左上", "行2-4，列2-4"],
-              ["右上", "行2-4，列6-8"],
-              ["左下", "行6-8，列2-4"],
-              ["右下", "行6-8，列6-8"],
-            ].map(([label, desc]) => (
-              <div
-                key={label}
-                className="rounded-lg bg-[rgba(186,117,23,0.15)] p-2 text-center text-xs text-[var(--gong-warn)]"
-              >
-                {label}
-                <br />
-                {desc}
-              </div>
-            ))}
-          </div>
-        </PuzzleCard>
+        <VariantPuzzleCard
+          title="练一练 · 9×9"
+          kind="chuangkou"
+          initialProps={chuangkouExample}
+          Component={ChuangkouSudokuGrid}
+        />
+        <WindowHintCard />
+      </div>
+      <h3 className="mb-4 mt-8 text-base font-medium">课后巩固</h3>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6">
+        <VariantPuzzleCard
+          title="巩固 · 窗口 9×9"
+          kind="chuangkou"
+          initialProps={consolidation.chuangkou}
+          Component={ChuangkouSudokuGrid}
+        />
       </div>
     </>
+  );
+}
+
+function PuzzleCardHint() {
+  return (
+    <div className="rounded-[14px] border border-[var(--gong-border)] bg-[var(--gong-accent-l)] p-5">
+      <h3 className="mb-3 text-sm font-medium text-[var(--gong-accent)]">解题提示</h3>
+      <ul className="list-inside list-disc space-y-1 text-[13.5px] leading-relaxed text-[var(--gong-text2)]">
+        <li>
+          从<strong>角落</strong>或<strong>边缘</strong>的数字开始
+        </li>
+        <li>
+          每个数字只属于<strong>一个</strong>方片
+        </li>
+        <li>方片只能是长方形或正方形</li>
+        <li>面积 = 长 × 宽（格数之积）</li>
+        <li>所有方片必须覆盖整个棋盘</li>
+      </ul>
+    </div>
+  );
+}
+
+function KnightHintCard() {
+  return (
+    <div className="rounded-[14px] border border-[var(--gong-border)] bg-[var(--gong-accent-l)] p-5">
+      <h3 className="mb-3 text-sm font-medium text-[var(--gong-accent)]">马步示意</h3>
+      <p className="mb-3 text-[13px] text-[var(--gong-text2)]">★与中心●形成马步，数字不能相同：</p>
+      <KnightDiagram />
+    </div>
+  );
+}
+
+function WindowHintCard() {
+  return (
+    <div className="rounded-[14px] border border-[var(--gong-border)] bg-[var(--gong-accent-l)] p-5">
+      <h3 className="mb-3 text-sm font-medium text-[var(--gong-accent)]">窗口区域</h3>
+      <div className="mt-2 grid grid-cols-2 gap-1.5">
+        {[
+          ["左上", "行2-4，列2-4"],
+          ["右上", "行2-4，列6-8"],
+          ["左下", "行6-8，列2-4"],
+          ["右下", "行6-8，列6-8"],
+        ].map(([label, desc]) => (
+          <div
+            key={label}
+            className="rounded-lg bg-[rgba(186,117,23,0.15)] p-2 text-center text-xs text-[var(--gong-warn)]"
+          >
+            {label}
+            <br />
+            {desc}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

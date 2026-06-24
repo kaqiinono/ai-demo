@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DEMO_CATEGORIES, DEMO_ITEMS, type DemoCategory } from "@/lib/gong/demo-nav";
+import { DEMO_CATEGORIES, DEMO_ITEMS, type DemoCategory } from "@/components/gong/utils/demo-nav";
 
 const CATEGORY_ORDER: DemoCategory[] = ["paint", "bridge", "sudoku"];
 
@@ -18,7 +18,7 @@ export default function DemoIndexPage() {
           <li>
             坐标格式统一为 <code className="text-[var(--gong-text)]">[行, 列, 值]</code>，行列从 1 开始
           </li>
-          <li>点击下方卡片进入对应组件的交互演示与 Props 示例</li>
+          <li>每个 Demo 可编辑 <strong className="font-medium text-[var(--gong-text)]">JSX 属性入参</strong>，如 <code className="text-[var(--gong-text)]">rows={'{[4]}'} cells={'{[[1,1,3]]}'}</code>，点击「应用」预览</li>
           <li>顶部导航栏可在各 Demo 之间快速切换</li>
         </ul>
       </section>

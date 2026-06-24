@@ -1,9 +1,8 @@
-import type { CellCoord, ChuangkouWindowConfig, HLineCoord, IneqCoord, VLineCoord } from "./types";
+import type { CellCoord, HLineCoord, IneqCoord, VLineCoord } from "./types";
 
 export const shulianExamples = {
     example1: {
-        rows: 5,
-        cols: 5,
+        rows: [5] as [number],
         cells: [
             [1, 1, 3],
             [1, 3, 2],
@@ -16,8 +15,7 @@ export const shulianExamples = {
         ] as CellCoord[],
     },
     example2: {
-        rows: 5,
-        cols: 5,
+        rows: [5] as [number],
         cells: [
             [1, 1, 1],
             [1, 2, 2],
@@ -33,8 +31,7 @@ export const shulianExamples = {
 
 export const shufangExamples = {
     example1: {
-        rows: 5,
-        cols: 5,
+        rows: [5] as [number],
         cells: [
             [1, 2, 3],
             [2, 3, 2],
@@ -50,8 +47,7 @@ export const shufangExamples = {
 
 export const shuqiaoExamples = {
     example1: {
-        rows: 5,
-        cols: 5,
+        rows: [5] as [number],
         cells: [
             [1, 1, 2],
             [1, 3, 3],
@@ -67,8 +63,7 @@ export const shuqiaoExamples = {
         ] as CellCoord[],
     },
     example2: {
-        rows: 5,
-        cols: 5,
+        rows: [5] as [number],
         cells: [
             [1, 2, 3],
             [1, 5, 4],
@@ -90,36 +85,37 @@ export const budengExamples = {
     example1: {
         rows: [4] as [number],
         hIneq: [
-            [1, 1, "<"],
             [1, 2, "<"],
-            [2, 2, ">"],
-            [4, 2, ">"],
+            [1, 3, "<"],
+            [2, 3, ">"],
+            [4, 3, ">"],
         ] as IneqCoord[],
-        vIneq: [[1, 2, ">"]] as IneqCoord[],
+        vIneq: [[1, 3, ">"]] as IneqCoord[],
         cells: [] as CellCoord[],
     },
     example2: {
         rows: [4] as [number],
         hIneq: [
-            [1, 1, "<"],
-            [2, 1, "<"],
+            [1, 2, "<"],
+            [2, 2, "<"],
         ] as IneqCoord[],
         vIneq: [
-            [3, 1, ">"],
-            [4, 1, ">"],
+            [3, 4, ">"],
+            [4, 3, ">"],
         ] as IneqCoord[],
         cells: [] as CellCoord[],
     },
     example3x3: {
         rows: [3] as [number],
-        hIneq: [[1, 1, "<"], [2, 2, ">"]] as IneqCoord[],
-        vIneq: [[1, 1, "<"]] as IneqCoord[],
+        hIneq: [[1, 2, "<"], [2, 3, ">"]] as IneqCoord[],
+        vIneq: [[1, 3, "<"]] as IneqCoord[],
         cells: [[2, 1, 2]] as CellCoord[],
     },
 };
 
 export const wumaExample = {
-    given: [
+    rows: [6] as [number],
+    cells: [
         [1, 1, 1],
         [1, 2, 2],
         [1, 3, 3],
@@ -148,14 +144,6 @@ export const wumaExample = {
         [6, 4, 5],
         [6, 6, 3],
     ] as CellCoord[],
-    answer: [
-        [1, 2, 3, 6, 5, 4],
-        [4, 5, 6, 3, 2, 1],
-        [5, 6, 1, 4, 3, 2],
-        [2, 3, 4, 1, 6, 5],
-        [3, 4, 5, 2, 1, 6],
-        [6, 1, 2, 5, 4, 3],
-    ],
 };
 
 export const chuangkouExample = {
@@ -194,7 +182,6 @@ export const chuangkouExample = {
         [9, 5, 6],
         [9, 6, 9],
     ] as CellCoord[],
-    window: [[[2, 2], [2, 6], [5, 2], [5, 6]], [3, 3]] satisfies ChuangkouWindowConfig,
 };
 
 export const changguiExamples = {
@@ -277,31 +264,31 @@ export const juchiExamples = {
         ] as CellCoord[],
         hLine: [
             [1, 3],
-            [2, 4],
-            [2, 2],
-            [2, 4],
-            [2, 6],
-            [3, 3],
-            [4, 1],
-            [4, 2],
-            [4, 3],
-            [4, 4],
-            [4, 6],
-            [5, 3],
-            [5, 4],
-            [5, 5],
-            [5, 6],
-        ] satisfies HLineCoord[],
-        vLine: [
+            [1, 5],
             [2, 3],
-            [3, 1],
-            [3, 3],
+            [2, 5],
+            [3, 2],
+            [3, 4],
             [3, 5],
             [3, 6],
             [4, 2],
             [4, 4],
-            [5, 2],
+            [4, 5],
+            [4, 6],
             [5, 3],
+            [5, 5],
+            [6, 3],
+            [6, 5],
+        ] satisfies HLineCoord[],
+        vLine: [
+            [1, 5],
+            [2, 3],
+            [2, 4],
+            [3, 4],
+            [3, 5],
+            [4, 3],
+            [5, 3],
+            [6, 5],
         ] satisfies VLineCoord[],
     },
 };

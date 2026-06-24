@@ -1,5 +1,6 @@
 import type { InequalityOp, RegionPos } from "./types";
 import type { WindowRegion } from "./utils";
+import { KNIGHT_DELTAS, resolveSudokuBoxDimensions } from "./utils";
 
 export interface ValidateResult {
   ok: boolean;
@@ -257,13 +258,14 @@ export function validateBudengSudoku(
   }
 
   if (gridRows === gridCols) {
-    const boxSize = Math.sqrt(gridRows);
-    if (Number.isInteger(boxSize)) {
-      for (let br = 0; br < gridRows; br += boxSize) {
-        for (let bc = 0; bc < gridCols; bc += boxSize) {
+    const boxDims = resolveSudokuBoxDimensions(gridRows, gridCols);
+    if (boxDims) {
+      const { boxRows, boxCols } = boxDims;
+      for (let br = 0; br < gridRows; br += boxRows) {
+        for (let bc = 0; bc < gridCols; bc += boxCols) {
           const group: { r: number; c: number; v: number }[] = [];
-          for (let r = br; r < br + boxSize; r++) {
-            for (let c = bc; c < bc + boxSize; c++) group.push({ r, c, v: grid[r][c] });
+          for (let r = br; r < br + boxRows; r++) {
+            for (let c = bc; c < bc + boxCols; c++) group.push({ r, c, v: grid[r][c] });
           }
           markGroupDuplicates(group).forEach((k) => invalid.add(k));
         }
@@ -420,51 +422,51 @@ export function validateJuchiSudoku(
   return { ok: true, message: "✓ 完全正确！" };
 }
 
-const KNIGHT = [
-  [2, 1],
-  [2, -1],
-  [-2, 1],
-  [-2, -1],
-  [1, 2],
-  [1, -2],
-  [-1, 2],
-  [-1, -2],
-] as const;
+const KNIGHT = KNIGHT_DELTAS;
 
-/** 无马数独 6×6 */
-export function validateWumaSudoku(values: string[][]): ValidateResult {
-  const grid = parseGrid(values, 6);
+/** 无马数独：行/列/宫不重复，且马步位置两格数字不能相同 */
+export function validateWumaSudoku(
+  values: string[][],
+  gridRows: number,
+  gridCols: number,
+): ValidateResult {
+  const grid = parseRectGrid(values, gridRows, gridCols, gridRows);
   if (!grid) return { ok: false, message: "还有空格未填！" };
 
   const invalid = new Set<string>();
+  const boxDims = resolveSudokuBoxDimensions(gridRows, gridCols);
 
-  for (let r = 0; r < 6; r++) {
+  for (let r = 0; r < gridRows; r++) {
     markGroupDuplicates(
-      Array.from({ length: 6 }, (_, c) => ({ r, c, v: grid[r][c] })),
+      Array.from({ length: gridCols }, (_, c) => ({ r, c, v: grid[r][c] })),
     ).forEach((k) => invalid.add(k));
   }
-  for (let c = 0; c < 6; c++) {
+  for (let c = 0; c < gridCols; c++) {
     markGroupDuplicates(
-      Array.from({ length: 6 }, (_, r) => ({ r, c, v: grid[r][c] })),
+      Array.from({ length: gridRows }, (_, r) => ({ r, c, v: grid[r][c] })),
     ).forEach((k) => invalid.add(k));
   }
-  for (let br = 0; br < 6; br += 2) {
-    for (let bc = 0; bc < 6; bc += 3) {
-      const group: { r: number; c: number; v: number }[] = [];
-      for (let r = br; r < br + 2; r++) {
-        for (let c = bc; c < bc + 3; c++) group.push({ r, c, v: grid[r][c] });
+
+  if (boxDims) {
+    const { boxRows, boxCols } = boxDims;
+    for (let br = 0; br < gridRows; br += boxRows) {
+      for (let bc = 0; bc < gridCols; bc += boxCols) {
+        const group: { r: number; c: number; v: number }[] = [];
+        for (let r = br; r < br + boxRows; r++) {
+          for (let c = bc; c < bc + boxCols; c++) group.push({ r, c, v: grid[r][c] });
+        }
+        markGroupDuplicates(group).forEach((k) => invalid.add(k));
       }
-      markGroupDuplicates(group).forEach((k) => invalid.add(k));
     }
   }
 
-  for (let r = 0; r < 6; r++) {
-    for (let c = 0; c < 6; c++) {
+  for (let r = 0; r < gridRows; r++) {
+    for (let c = 0; c < gridCols; c++) {
       const v = grid[r][c];
       for (const [dr, dc] of KNIGHT) {
         const nr = r + dr;
         const nc = c + dc;
-        if (nr >= 0 && nr < 6 && nc >= 0 && nc < 6 && grid[nr][nc] === v) {
+        if (nr >= 0 && nr < gridRows && nc >= 0 && nc < gridCols && grid[nr][nc] === v) {
           invalid.add(cellKey(r, c));
           invalid.add(cellKey(nr, nc));
         }

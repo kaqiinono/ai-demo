@@ -1,15 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { ChangguiSudokuProps } from "@/lib/gong/types";
-import { applyValidateColors, validateChangguiSudoku } from "@/lib/gong/validators";
+import type { ChangguiSudokuProps } from "@/components/gong/utils/types";
+import { applyValidateColors, validateChangguiSudoku } from "@/components/gong/utils/validators";
 import {
   coordsToGrid,
   isSudokuBoxBorderBottom,
   isSudokuBoxBorderRight,
   resolveGridSize,
   sudokuBoxSize,
-} from "@/lib/gong/utils";
+} from "@/components/gong/utils/utils";
 import { ActionButton, ResultMessage } from "./shared";
 
 function emptyValues(rowCount: number, colCount: number, givenGrid: number[][]): string[][] {

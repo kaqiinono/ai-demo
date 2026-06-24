@@ -1,26 +1,23 @@
-import { WumaSudokuGrid } from "@/components/gong";
-import { GongLayout, PuzzleCard, RuleBox } from "@/components/gong/GongLayout";
-import { wumaExample } from "@/lib/gong/puzzles";
+import { DemoExample, WumaSudokuGrid } from "@/components/gong";
+import { GongLayout, RuleBox } from "@/components/demo/GongLayout";
+import { wumaExample } from "@/components/gong/utils/puzzles";
+
 export default function WumaDemoPage() {
   return (
     <GongLayout title="无马数独 Demo" subtitle="WumaSudokuGrid" embedded>
       <RuleBox>
         <strong className="text-[var(--gong-text)]">规则：</strong>
-        6×6 数独，填入 1~6，每行/列/宫不重复。马步位置（一横两纵或两横一纵）的两格数字不能相同。
+        rows 为 <code>[行数]</code> 或 <code>[行数, 列数]</code>，通常为 <code>[6]</code>；cells 为{" "}
+        <code>[行, 列, 值]</code>。检查答案时按无马数独规则自动校验（行/列/宫 + 马步约束）。
       </RuleBox>
 
-      <section className="mb-8">
-        <h2 className="mb-3 text-base font-medium">Props 示例</h2>
-        <pre className="mb-4 overflow-x-auto rounded-lg bg-[var(--gong-bg2)] p-4 text-xs text-[var(--gong-text2)]">
-{`<WumaSudokuGrid
-  given={[[1,1,1], [1,2,2], ...]}  // [行,列,值]
-  answer={[[1,2,3,6,5,4], ...]}
-/>`}
-        </pre>
-        <PuzzleCard title="6×6 无马数独">
-          <WumaSudokuGrid given={wumaExample.given} answer={wumaExample.answer} />
-        </PuzzleCard>
-      </section>
+      <DemoExample
+        title="6×6 无马数独"
+        componentName="WumaSudokuGrid"
+        Component={WumaSudokuGrid}
+        props={wumaExample}
+        variantKind="wuma"
+      />
     </GongLayout>
   );
 }

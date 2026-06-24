@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { DemoNav } from "@/components/gong/DemoNav";
-import "@/components/gong/gong.css";
+import { DemoNav } from "@/components/demo/DemoNav";
+import "@/components/demo/gong.css";
 
 export default function DemoLayout({ children }: { children: React.ReactNode }) {
   return (
